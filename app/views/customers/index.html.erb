@@ -1,0 +1,11 @@
+<div class="container mt-6">
+  <h1 class="title is-2 mb-6">Our Customers</h1>
+
+  <div class="columns is-multiline">
+    <% @customers.each do |customer| %>
+      <div class="column is-one-third">
+        <%= render 'customers/customer', customer: customer %>
+      </div>
+    <% end %>
+  </div>
+</div>
