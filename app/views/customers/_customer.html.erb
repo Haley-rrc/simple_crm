@@ -14,22 +14,22 @@
       </div>
       <div class="media-content">
         <p class="title is-4"><%= customer.full_name %></p>
-        
+
         <div class="content mt-4">
           <p class="mb-2">
-            <strong>Phone:</strong> 
+            <strong>Phone:</strong>
             <%= customer.phone_number.presence || 'Not provided' %>
           </p>
-          
+
           <p class="mb-2">
-            <strong>Email:</strong> 
+            <strong>Email:</strong>
             <% if customer.email_address.present? %>
               <%= mail_to customer.email_address %>
             <% else %>
-              <span class="has-text-grey">Not provided</span>
+              <span class="tag is-warning">Missing</span>
             <% end %>
           </p>
-          
+
           <% if customer.notes.present? %>
             <p class="mt-3">
               <strong>Notes:</strong><br>
