@@ -1,0 +1,23 @@
+<div class="container mt-6">
+  <div class="buttons mb-6">
+    <%= link_to 'All Customers', root_path, class: 'button' %>
+    <%= link_to 'Alphabetized', alphabetized_customers_path, class: 'button' %>
+    <%= link_to 'Missing Email', missing_email_customers_path, class: 'button is-primary' %>
+  </div>
+
+  <h1 class="title is-2 mb-6">Customers Missing Email</h1>
+
+  <% if @customers.any? %>
+    <div class="columns is-multiline">
+      <% @customers.each do |customer| %>
+        <div class="column is-one-third">
+          <%= render 'customers/customer', customer: customer %>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="notification is-success">
+      Great! All customers have email addresses.
+    </div>
+  <% end %>
+</div>

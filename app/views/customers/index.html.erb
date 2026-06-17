@@ -1,11 +1,23 @@
 <div class="container mt-6">
-  <h1 class="title is-2 mb-6">Our Customers</h1>
-
-  <div class="columns is-multiline">
-    <% @customers.each do |customer| %>
-      <div class="column is-one-third">
-        <%= render 'customers/customer', customer: customer %>
-      </div>
-    <% end %>
+  <div class="buttons mb-6">
+    <%= link_to 'All Customers', root_path, class: 'button is-primary' %>
+    <%= link_to 'Alphabetized', alphabetized_customers_path, class: 'button' %>
+    <%= link_to 'Missing Email', missing_email_customers_path, class: 'button' %>
   </div>
+
+  <h1 class="title is-2 mb-6">All Customers</h1>
+
+  <% if @customers.any? %>
+    <div class="columns is-multiline">
+      <% @customers.each do |customer| %>
+        <div class="column is-one-third">
+          <%= render 'customers/customer', customer: customer %>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="notification is-info">
+      No customers found. Add some customers in the <a href="/admin">admin panel</a>.
+    </div>
+  <% end %>
 </div>
