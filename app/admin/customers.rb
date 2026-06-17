@@ -31,7 +31,7 @@ ActiveAdmin.register Customer do
       f.input :email_address, label: 'Email'
       f.input :notes, label: 'Notes', input_html: { rows: 5 }
 
-      if f.object.profile_image.attached?
+      if !f.object.new_record? && f.object.profile_image.attached?
         f.div class: 'input' do
           f.label 'Current Image', class: 'label'
           f.div class: 'controls' do
